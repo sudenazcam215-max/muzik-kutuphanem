@@ -9,6 +9,9 @@ function ItemForm({ onAdd, onUpdate, editingSong }) {
     if (editingSong) {
       setName(editingSong.name);
       setArtist(editingSong.artist);
+    } else {
+      setName("");
+      setArtist("");
     }
   }, [editingSong]);
 
@@ -28,12 +31,12 @@ function ItemForm({ onAdd, onUpdate, editingSong }) {
         artist,
         isFavorite: editingSong.isFavorite,
       });
-
     } else {
       // EKLEME
       onAdd({ name, artist });
     }
 
+    // Formu temizle
     setName("");
     setArtist("");
   };
@@ -58,7 +61,7 @@ function ItemForm({ onAdd, onUpdate, editingSong }) {
         onChange={(e) => setArtist(e.target.value)}
       />
 
-      <button style={styles.btn}>
+      <button style={styles.btn} type="submit">
         {editingSong ? "Güncelle" : "Ekle"}
       </button>
     </form>

@@ -2,10 +2,12 @@ import SongCard from "./SongCard";
 
 function ItemList({ songs, onDelete, onToggleFavorite, onEdit }) {
   return (
-    <div>
-      <h2>Şarkı Listesi</h2>
+    <div style={styles.listContainer}>
+      <h2 style={styles.heading}>Şarkı Listesi</h2>
 
-      {songs.length === 0 && <p>Henüz şarkı eklenmedi.</p>}
+      {songs.length === 0 && (
+        <p style={styles.emptyMessage}>Henüz şarkı eklenmedi 🎵</p>
+      )}
 
       {songs.map((song) => (
         <SongCard
@@ -19,5 +21,27 @@ function ItemList({ songs, onDelete, onToggleFavorite, onEdit }) {
     </div>
   );
 }
+
+const styles = {
+  listContainer: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '15px',
+    marginTop: '20px',
+  },
+  heading: {
+    textAlign: 'center',
+    fontSize: '24px',
+    fontWeight: '700',
+    color: '#1c7ed6',
+    marginBottom: '10px',
+  },
+  emptyMessage: {
+    textAlign: 'center',
+    fontSize: '18px',
+    color: '#868e96',
+    marginTop: '20px',
+  },
+};
 
 export default ItemList;
